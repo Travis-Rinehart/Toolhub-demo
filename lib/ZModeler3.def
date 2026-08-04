@@ -1,0 +1,98 @@
+; ZModeler3.def
+;
+; Export map for AutoNameTool plugin interop with ZModeler3.exe.
+; Verified against ZModeler 3.3.x export table (dumpbin /exports ZModeler3.exe).
+; Full RE notes: ghidra_12.1.2_PUBLIC/ZMODELER_RE_MAP.md section 14j.
+;
+; Regenerate import lib after edits:
+;   lib.exe /def:ZModeler3.def /out:ZModeler3.lib /machine:x64
+
+LIBRARY ZModeler3.exe
+
+EXPORTS
+    ; --- global pointer to the running ZModeler application object ---
+    ?g_pZModeler33x_dx11_x64@@3PEAVIModeler@core@@EA DATA
+
+    ; --- scene::CSubsetIterator: walks the currently selected nodes ---
+    ??0CSubsetIterator@scene@@QEAA@XZ
+    ??1CSubsetIterator@scene@@UEAA@XZ
+    ?initialize@CSubsetIterator@scene@@QEAA?AW4ZRESULT@@PEAVIProcParams@core@@_N@Z
+    ?initializeFromSet@CSubsetIterator@scene@@QEAA?AW4ZRESULT@@PEAPEAVINode@2@J_NW4eLevel@core@@@Z
+    ?next@CSubsetIterator@scene@@QEAA_NXZ
+    ?getNode@CSubsetIterator@scene@@QEAA?AW4ZRESULT@@PEAPEAVINode@2@@Z
+    ?isAllowEditing@CSubsetIterator@scene@@QEAA_NXZ
+
+    ; --- ZString: ZModeler's own string class ---
+    ??0ZString@@QEAA@XZ
+    ??0ZString@@QEAA@PEBD@Z
+    ??0ZString@@QEAA@AEBV0@@Z
+    ??1ZString@@QEAA@XZ
+    ??4ZString@@QEAAAEAV0@AEBV0@@Z
+    ??4ZString@@QEAAAEAV0@PEBD@Z
+    ??8ZString@@QEBA_NAEBV0@@Z
+    ??BZString@@QEBAPEBDXZ
+
+    ; --- naming ---
+    ?setINamedTitle@core@@YA?AW4ZRESULT@@PEAVZUnknown@@PEBD@Z
+    ?getINamedTitle@core@@YA?AW4ZRESULT@@PEAVZUnknown@@AEAVZString@@@Z
+
+    ; --- ZBlackBox (convert-to-dummy undo payload) ---
+    ??0ZBlackBox@@QEAA@XZ
+    ??1ZBlackBox@@QEAA@XZ
+    ?addUnknown@ZBlackBox@@QEAAXPEAVZUnknown@@@Z
+
+    ; --- undo support (existing + lighting) ---
+    ?beginUndoBranch@undo@core@@YA?AW4ZRESULT@@PEBD@Z
+    ?commitUndoBranch@undo@core@@YA?AW4ZRESULT@@XZ
+    ?undoNamingOperation@undo@core@@YA?AW4ZRESULT@@PEBDPEAVIProcParams@2@PEAVINamed@2@@Z
+    ?undoDummyNode@undo@core@@YA?AW4ZRESULT@@PEBDPEAVIProcParams@2@PEAVIDummyNode@scene@@@Z
+    ?undoGroupNode@undo@core@@YA?AW4ZRESULT@@PEBDW4eCommonUndo@12@PEAVIProcParams@2@PEAVIGroupNode@scene@@PEAVINode@7@@Z
+    ?undoNodeOperation@undo@core@@YA?AW4ZRESULT@@PEBDW4eCommonUndo@12@PEAVIProcParams@2@PEAVINode@scene@@@Z
+    ?undoTransformOperation@undo@core@@YA?AW4ZRESULT@@PEBDPEAVIProcParams@2@PEAVITransformable@scene@@@Z
+    ?createCommonUndo@undo@core@@YA?AW4ZRESULT@@W4eCommonUndo@12@PEBDPEAVZBlackBox@@@Z
+    ?copyUserDefinedOptions@controls@ui@core@@YA?AW4ZRESULT@@PEAVIUserDefinedOptions@123@0@Z
+
+    ; --- transform / matrix (Button 2 rotation presets) ---
+    ?backupModifyTransform@tools@core@@YA?AW4ZRESULT@@PEBDPEAPEAVINode@scene@@JW4eLevel@2@_N333@Z
+    ?getITransformableMatrix@scene@@YA?AW4ZRESULT@@PEAVZUnknown@@AEAVZMatrix@@@Z
+    ?setITransformableMatrix@scene@@YA?AW4ZRESULT@@PEAVZUnknown@@AEAVZMatrix@@@Z
+    ??0ZMatrix@@QEAA@XZ
+    ??0ZMatrix@@QEAA@AEBV0@@Z
+    ??1ZMatrix@@QEAA@XZ
+    ??4ZMatrix@@QEAAAEAV0@AEBV0@@Z
+    ??DZMatrix@@QEBA?AV0@AEBV0@@Z
+    ??XZMatrix@@QEAAAEAV0@AEBV0@@Z
+    ?noTranslation@ZMatrix@@QEAAXXZ
+    ?noRotation@ZMatrix@@QEAAXXZ
+    ?noScale@ZMatrix@@QEAAXXZ
+    ?invert@ZMatrix@@QEAAXXZ
+    ?getTranslation@ZMatrix@@QEBAXAEAVZPoint3D@@@Z
+    ?setTranslation@ZMatrix@@QEAAXVZPoint3D@@@Z
+    ?rotate@ZMatrix@@QEAAXW4eAxis@core@@VZAngle@@@Z
+    ??0ZPoint3D@@QEAA@XZ
+    ??1ZPoint3D@@QEAA@XZ
+    ??4ZPoint3D@@QEAAAEAV0@AEBV0@@Z
+    ??YZPoint3D@@QEAAAEAV0@AEBV0@@Z
+    ??D@YA?AVZPoint3D@@AEBV0@AEBVZMatrix@@@Z
+    ??GZPoint3D@@QEBA?AV0@AEBV0@@Z
+    ??YZPoint3D@@QEAAAEAV0@AEBV0@@Z
+    ??0ZAngle@@QEAA@M@Z
+    ??0ZColor@@QEAA@XZ
+    ??1ZColor@@QEAA@XZ
+
+    ; --- scene graph (Button 1 parenting spike) ---
+    ?setParent@CMiniNode@scene@@UEAA?AW4ZRESULT@@PEAVINode@2@@Z
+    ?getNodeToWorldTransform@scene@@YAXPEAVINode@1@AEAVZMatrix@@@Z
+    ?getWorldToNodeTransform@scene@@YAXPEAVINode@1@AEAVZMatrix@@@Z
+
+    ; --- scene refresh after edits ---
+    ; Per-node event (slot 3) → triggers CNodesBrowser::FUN_180017d90 to sync Hierarchy label.
+    ; Must be called once per renamed node, before sceneOveralChanges.
+    ?sceneNodeChange@events@core@@YA?AW4ZRESULT@@PEAVINode@scene@@K@Z
+    ; Overall refresh (slot 8) — viewport + scene redraw.
+    ?sceneOveralChanges@events@core@@YA?AW4ZRESULT@@_N0@Z
+
+    ; --- factory: creates registered classes (tools, UI controls, etc.) ---
+    ; DisplayTools (CDisplayAxesTools, CConvertToDummyContextTool) and CCopyTool
+    ; are invoked via createSharedClass + IInteractiveTool vtable +0x40 — no extra exports.
+    ?createSharedClass@@YA?AW4ZRESULT@@PEBD0PEAPEAXPEAVZUnknown@@@Z
