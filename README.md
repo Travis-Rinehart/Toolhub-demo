@@ -1,6 +1,10 @@
 # ToolHub v1.1
 
+![ToolHub](docs/toolhub-banner.png)
+
 GTA V police lighting automation for ZModeler 3.
+
+**Demo:** [Watch on YouTube](https://youtu.be/Ly2FbsZPdn8)
 
 ## Summary
 
